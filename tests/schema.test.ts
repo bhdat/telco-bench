@@ -10,8 +10,10 @@ import {
 import {
   CANARY_PREFIX,
   DEFAULT_CANARY,
+  DOMAINS,
   TaskSchema,
 } from "../src/schema.js";
+import { evaluateTaskResponse } from "../src/evaluators/index.js";
 
 describe("TaskSchema & dataset loader", () => {
   it("accepts valid deterministic, config-check, and rubric tasks", () => {
@@ -104,10 +106,24 @@ describe("TaskSchema & dataset loader", () => {
     expect(computeDatasetSha256([a, b])).toBe(computeDatasetSha256([b, a]));
   });
 
-  it("loads seed dataset and detects duplicate task IDs", async () => {
+  it("loads seed dataset, verifies all reference answers, and detects duplicate task IDs", async () => {
     const seed = await loadDataset(path.resolve("datasets/v0.1/public"));
-    expect(seed.tasks).toHaveLength(5);
+    expect(seed.tasks.length).toBeGreaterThanOrEqual(25);
     expect(seed.datasetSha256).toMatch(/^[a-f0-9]{64}$/);
+
+    for (const domain of DOMAINS) {
+      const domainTasks = seed.tasks.filter((t) => t.domain === domain);
+      expect(domainTasks.length).toBeGreaterThanOrEqual(5);
+    }
+
+    for (const task of seed.tasks) {
+      if (task.scoring === "deterministic" || task.scoring === "config-check") {
+        const outcome = await evaluateTaskResponse(task, task.reference_answer);
+        expect(outcome.safetyFail, `${task.id} triggered SAFETY_FAIL`).toBe(false);
+        expect(outcome.passed, `${task.id} reference_answer failed evaluator`).toBe(true);
+        expect(outcome.score, `${task.id} reference_answer score != 1`).toBe(1);
+      }
+    }
 
     const tmpDir = await mkdtemp(path.join(os.tmpdir(), "telco-dup-"));
     try {
