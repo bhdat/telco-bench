@@ -94,7 +94,7 @@ pnpm dlx telco-bench report results/ --format markdown > results/v0.1-leaderboar
 ---
 
 ## 5. Tiêu chí Nghiệm thu `v0.1.0` (Neon Medium)
-- [ ] Repo độc lập `github.com/bhdat/telco-bench` (MIT License), `telco-bench validate` pass 100% cho đủ 50 bài toán 5 miền.
-- [ ] Hỗ trợ chạy cả Cloud API lẫn Local LLM (`Ollama` / `vLLM` qua `--base-url`).
+- [x] Repo độc lập `github.com/bhdat/telco-bench` (Dual License: MIT + CC BY-NC-SA 4.0), `telco-bench validate` pass 100% cho đủ 50 bài toán 5 miền.
+- [x] Hỗ trợ chạy cả Cloud API lẫn Local LLM (`Ollama` / `vLLM` qua `--base-url`).
 - [ ] Có bảng xếp hạng thật của ít nhất 5 model trong `results/v0.1-leaderboard.md` (ghi rõ điểm từng miền, số lỗi `SAFETY_FAIL`, độ trễ và chi phí).
 - [ ] Đã đăng bài phân tích benchmark `v0.1` lên `buihuudat.com/articles` và Pin repo lên `github.com/bhdat`.

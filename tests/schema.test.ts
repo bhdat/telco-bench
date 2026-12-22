@@ -108,12 +108,12 @@ describe("TaskSchema & dataset loader", () => {
 
   it("loads seed dataset, verifies all reference answers, and detects duplicate task IDs", async () => {
     const seed = await loadDataset(path.resolve("datasets/v0.1/public"));
-    expect(seed.tasks.length).toBeGreaterThanOrEqual(25);
+    expect(seed.tasks.length).toBeGreaterThanOrEqual(50);
     expect(seed.datasetSha256).toMatch(/^[a-f0-9]{64}$/);
 
     for (const domain of DOMAINS) {
       const domainTasks = seed.tasks.filter((t) => t.domain === domain);
-      expect(domainTasks.length).toBeGreaterThanOrEqual(5);
+      expect(domainTasks.length).toBeGreaterThanOrEqual(10);
     }
 
     for (const task of seed.tasks) {
