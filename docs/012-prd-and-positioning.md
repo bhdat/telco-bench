@@ -2,7 +2,7 @@
 
 - **Mã tài liệu**: `012`
 - **Nhánh tài liệu**: `docs/projects/telco-bench/`
-- **Trạng thái**: `Draft`
+- **Trạng thái**: `Approved`
 - **Người tạo**: Neon Medium
 - **Ngày tạo**: 2026-12-22
 - **Rà soát lần cuối**: —
