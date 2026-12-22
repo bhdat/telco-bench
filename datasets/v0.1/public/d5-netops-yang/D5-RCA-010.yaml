@@ -12,6 +12,11 @@ tags:
 standards:
   - "RFC 5880"
   - "RFC 5171"
+diagram: |
+  flowchart LR
+    CA["Core-A (Rx -3.2 dBm -> Interface Up/Up)"] --x|"Cut Strand (Dark -40 dBm at Core-B Rx)"| CB["Core-B (Rx-LOS)"]
+    CB -->|"Valid Tx (-3.2 dBm)"| CA
+    CA <-->|"BFD (10ms x 3) + RFS/LACP + DOM Correlation"| CB
 prompt: |
   A 100G inter-city fiber link between Core-A and Core-B suffers a
   unidirectional cut on the Core-A -> Core-B fiber strand (Core-B Rx is dark

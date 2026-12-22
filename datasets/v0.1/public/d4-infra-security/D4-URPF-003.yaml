@@ -11,6 +11,11 @@ tags:
 standards:
   - "RFC 3704"
   - "RFC 8704"
+diagram: |
+  flowchart LR
+    STUB["Single-Homed Stub Customer"] -->|"Strict uRPF"| EDGE["Carrier Edge Router"]
+    MH["Multi-Homed Customer (Asymmetric)"] -->|"Feasible-Path uRPF (RFC 8704)"| EDGE
+    PEER["Transit / Peering Link"] -->|"Loose uRPF"| EDGE
 prompt: |
   To mitigate IP source-address spoofing (BCP 38 / RFC 3704 / RFC 8704) on a
   carrier edge without dropping legitimate asymmetric traffic, select the

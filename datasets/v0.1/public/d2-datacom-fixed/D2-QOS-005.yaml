@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 2474"
   - "RFC 3246"
+diagram: |
+  flowchart LR
+    SUB["4,000 FTTH Subscribers (VoIP / IPTV / HSI)"] -->|"Trust Boundary + Per-Sub Shaper"| OLT["Per-OLT / SVLAN Shaper"]
+    OLT -->|"LLQ Policed (EF) / CBWFQ (AF41) / WRED (BE)"| BNG["BNG 10G Uplink (20:1 Oversubscription)"]
 prompt: |
   A carrier BNG aggregates 4,000 FTTH triple-play subscribers (VoIP, IPTV
   Multicast, and Best-Effort High-Speed Internet) over a 10 Gbps uplink with

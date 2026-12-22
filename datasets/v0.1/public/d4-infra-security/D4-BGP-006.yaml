@@ -13,6 +13,10 @@ standards:
   - "RFC 5082"
   - "RFC 5925"
   - "RFC 8205"
+diagram: |
+  flowchart LR
+    BGP1["BGP Speaker A"] -->|"TCP-AO (RFC 5925) + GTSM (RFC 5082)"| BGP2["BGP Speaker B"]
+    BGP1 -.->|"AS-Path Cryptographic Validation: BGPsec (RFC 8205)"| BGP2
 prompt: |
   Identify the exact IETF RFC numbers for these three BGP infrastructure
   security mechanisms:

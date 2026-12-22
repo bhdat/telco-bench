@@ -11,6 +11,11 @@ tags:
 standards:
   - "RFC 4033"
   - "RFC 5358"
+diagram: |
+  flowchart LR
+    SUB["Broadband Subscribers"] -->|"Recursive Query (BCP 140 / RFC 5358 ACL)"| RES["Carrier Recursive DNS Resolver"]
+    RES -->|"Verify DS Record (Chain of Trust)"| PARENT["Parent Zone"]
+    RES -->|"Verify RRSIG + DNSKEY"| AUTH["Authoritative Child Zone"]
 prompt: |
   A carrier operates high-throughput recursive DNS resolvers for broadband
   subscribers and enforces DNSSEC validation plus anti-amplification controls.

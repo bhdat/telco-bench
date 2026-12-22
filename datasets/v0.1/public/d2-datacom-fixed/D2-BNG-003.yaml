@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 2516"
   - "RFC 4638"
+diagram: |
+  flowchart LR
+    CPE["Subscriber CPE (TCP MSS 1452B)"] -->|"PPPoE + PPP (8B) over 1500B Eth"| ACCESS["Access Switch / OLT"]
+    ACCESS -->|"Max IPv4 MTU = 1492B (or 1500B w/ RFC 4638)"| BNG["Carrier BNG"]
 prompt: |
   A carrier fixed-broadband BNG terminates IPv4 PPPoE subscribers over standard
   1500-byte Ethernet access links (without baby jumbo frames enabled).

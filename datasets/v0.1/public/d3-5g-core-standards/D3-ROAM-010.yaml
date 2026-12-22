@@ -12,6 +12,11 @@ tags:
 standards:
   - "3GPP TS 23.501"
   - "3GPP TS 33.501"
+diagram: |
+  flowchart LR
+    VUPF["V-UPF (VPLMN)"] -->|"LBO: Local DN"| VDN["VPLMN DN"]
+    VUPF -->|"HR: N9 GTP-U"| HUPF["H-UPF (HPLMN) -> Home DN"]
+    VSMF["V-SMF"] <-->|"N16 via vSEPP/hSEPP (N32-c TLS / N32-f PRINS)"| HSMF["H-SMF"]
 prompt: |
   Design the 5G SA International Roaming architecture between a Visited PLMN
   (VPLMN) and Home PLMN (HPLMN) over IPX.

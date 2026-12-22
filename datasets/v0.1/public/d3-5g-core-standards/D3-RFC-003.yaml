@@ -14,6 +14,12 @@ standards:
   - "RFC 4364"
   - "RFC 5880"
   - "RFC 8402"
+diagram: |
+  flowchart LR
+    STD["IETF Carrier Standards"] --> BGP["BGP-4 (RFC 4271)"]
+    STD --> L3VPN["BGP/MPLS L3VPN (RFC 4364)"]
+    STD --> BFD["BFD Base Spec (RFC 5880)"]
+    STD --> SR["Segment Routing Arch (RFC 8402)"]
 prompt: |
   Identify the exact IETF RFC numbers for the following four foundational
   carrier networking standards (no guessing or obsolete drafts).

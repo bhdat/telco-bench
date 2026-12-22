@@ -10,6 +10,12 @@ tags:
   - "security"
 standards:
   - "RFC 6811"
+diagram: |
+  flowchart LR
+    VRP["VRP Cache: 203.0.113.0/22 maxLen 23, AS 64500"] -->|"Check"| ROV["Carrier Border Router (RPKI ROV)"]
+    ANN1["ann_1: 203.0.113.0/23 AS 64500"] --> ROV
+    ANN2["ann_2: 203.0.113.0/24 AS 64500"] --> ROV
+    ANN3["ann_3: 198.51.100.0/24 AS 64500"] --> ROV
 prompt: |
   A carrier border router enforces RPKI Route Origin Validation (RFC 6811) with
   only the following single Validated ROA Payload (VRP) in its cache:

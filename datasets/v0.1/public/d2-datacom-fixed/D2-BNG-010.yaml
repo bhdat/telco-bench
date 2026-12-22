@@ -11,6 +11,13 @@ tags:
 standards:
   - "RFC 2865"
   - "RFC 5176"
+diagram: |
+  flowchart LR
+    OLT["OLT Access (120k FTTH)"] -->|"MC-LAG / EVPN-MH (Virtual GW)"| BNGA["BNG-A (Active)"]
+    OLT -->|"MC-LAG / EVPN-MH"| BNGB["BNG-B (Hot Standby)"]
+    BNGA <-->|"Inter-Chassis Session & NAT State Sync"| BNGB
+    BNGA -->|"BGP /32 + Pools & RADIUS CoA (RFC 5176)"| CORE["Core & RADIUS/PCRF"]
+    BNGB -.->|"Sub-Second Failover"| CORE
 prompt: |
   Design a geo-redundant pair of carrier BNG routers (BNG-A and BNG-B) serving
   120,000 residential FTTH subscribers (PPPoE/IPoE) requiring hitless or

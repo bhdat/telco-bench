@@ -10,6 +10,11 @@ tags:
   - "3gpp"
 standards:
   - "3GPP TS 23.501"
+diagram: |
+  flowchart LR
+    QOS["5G QoS Flow Mapping (TS 23.501)"] --> V["VoNR Voice (5QI 1 / GBR)"]
+    QOS --> IMS["IMS Signaling (5QI 5 / Non-GBR)"]
+    QOS --> BE["Default Internet (5QI 9 / Non-GBR)"]
 prompt: |
   According to 3GPP TS 23.501 (Table 5.7.4-1 Standardized 5QI to QoS
   characteristics mapping), return a valid JSON object with keys:

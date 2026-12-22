@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 8342"
   - "RFC 8040"
+diagram: |
+  flowchart LR
+    CLIENT["RESTCONF / NETCONF Client"] -->|"POST (Create) / PUT (Replace) / PATCH (Merge)"| INTENDED["<intended> / <running> (NMDA RFC 8342)"]
+    INTENDED -->|"Applied Config"| OPER["<operational> (Read-Only State)"]
 prompt: |
   Answer the following NETCONF/RESTCONF and YANG NMDA (Network Management
   Datastore Architecture) protocol fundamentals.

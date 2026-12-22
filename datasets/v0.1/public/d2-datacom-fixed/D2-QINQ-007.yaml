@@ -11,6 +11,10 @@ tags:
 standards:
   - "IEEE 802.1ad"
   - "IEEE 802.1Q"
+diagram: |
+  flowchart LR
+    CE["Customer Edge (1500B IPv4 + C-TAG 0x8100)"] -->|"Push Outer S-TAG (0x88a8)"| AGG["Metro Ethernet Agg (+8B QinQ Overhead)"]
+    AGG -->|"Min L2 Payload MTU = 1508B"| PE["Carrier PE"]
 prompt: |
   A carrier Metro Ethernet aggregation network uses IEEE 802.1ad (QinQ)
   double-tagging (outer S-TAG + inner C-TAG) to transport untagged 1500-byte

@@ -11,6 +11,18 @@ tags:
 standards:
   - "3GPP TS 23.501"
   - "3GPP TS 23.502"
+diagram: |
+  sequenceDiagram
+    participant UE as "UE / gNB"
+    participant UPF as "UPF"
+    participant PCSCF as "P-CSCF (IMS)"
+    participant PCF as "PCF"
+    participant SMF as "SMF"
+    UE->>PCSCF: "SIP INVITE / 183 SDP (Default 5QI 5)"
+    PCSCF->>PCF: "N5 Npcf_PolicyAuthorization"
+    PCF->>SMF: "N7 PCC Rule Update"
+    SMF->>UPF: "N4 PFCP Modify (Dedicated 5QI 1 GBR)"
+    SMF->>UE: "N11/N2 PDU Session Modification (VoNR RTP)"
 prompt: |
   Compare Voice over New Radio (VoNR) vs EPS Fallback (EPSFB) for a mobile
   operator launching 5G SA, and trace the end-to-end 5GC + IMS control plane

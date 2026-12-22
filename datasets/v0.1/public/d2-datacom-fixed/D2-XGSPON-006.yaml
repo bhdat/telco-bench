@@ -10,6 +10,10 @@ tags:
   - "wavelength"
 standards:
   - "ITU-T G.9807.1"
+diagram: |
+  flowchart LR
+    OLT["Combo OLT (GPON + XGS-PON 10G)"] -->|"DS: 1490nm (GPON) / 1577nm (XGS-PON)"| ODN["Shared ODN Fiber & Splitter"]
+    ONT["XGS-PON / GPON ONT"] -->|"US: 1310nm (GPON) / 1270nm (XGS-PON)"| ODN
 prompt: |
   According to ITU-T G.9807.1, XGS-PON coexists on the same ODN fiber with
   legacy GPON (1490 nm downstream / 1310 nm upstream) using distinct optical

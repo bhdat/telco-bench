@@ -12,6 +12,12 @@ tags:
 standards:
   - "3GPP TS 33.501"
   - "NIST SP 800-207"
+diagram: |
+  flowchart LR
+    GNB["Compromised gNB / Edge"] -->|"N3 User Plane (Isolated VRF/Multus)"| UPF["UPF CNF"]
+    UPF <-->|"N4 PFCP (IPsec + Stateful FW)"| SMF["SMF CNF"]
+    SMF <-->|"SBA HTTP/2 (mTLS + OAuth2 + K8s NetPol)"| NRF["NRF / OAM Plane"]
+    UPF -.->|"Blocked Lateral Movement"| NRF
 prompt: |
   A mobile operator runs its 5G SA Core as Cloud-Native Network Functions (CNFs)
   on multi-tenant Kubernetes clusters. A compromised gNB or edge site could

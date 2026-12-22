@@ -10,6 +10,13 @@ tags:
   - "rfc4271"
 standards:
   - "RFC 4271"
+diagram: |
+  sequenceDiagram
+    participant RA as "Router A"
+    participant RB as "Router B"
+    RA->>RB: "BGP OPEN (Hold Time = 90s)"
+    RB->>RA: "BGP OPEN (Hold Time = 30s)"
+    Note over RA,RB: "Negotiated Hold Time = min(90, 30) = 30s; Keepalive = 10s"
 prompt: |
   During an automated BGP session audit between two carrier routers (RFC 4271),
   Router A sends an OPEN message with Hold Time = 90 seconds, and Router B

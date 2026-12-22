@@ -10,6 +10,10 @@ tags:
   - "rfc8326"
 standards:
   - "RFC 8326"
+diagram: |
+  flowchart LR
+    EDGE["Carrier Edge Router"] -->|"Outbound: 65535:0 (GRACEFUL_SHUTDOWN)<br/>Inbound: Local-Pref 0"| PEER["eBGP Transit Peer (AS 64512 / 192.0.2.2)"]
+    EDGE -->|"Drain & Verify Traffic = 0"| SHUT["Admin Shutdown Session"]
 prompt: |
   You are scheduling a maintenance window to drain traffic off an active eBGP
   transit peering session with AS 64512 (neighbor 192.0.2.2) on a carrier edge

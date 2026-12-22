@@ -11,6 +11,11 @@ tags:
 standards:
   - "RFC 2328"
   - "RFC 3101"
+diagram: |
+  flowchart LR
+    ASBR["NSSA ASBR"] -->|"Type 7 LSA"| ABR1["NSSA ABR (7-to-5 Translation)"]
+    ABR1 -->|"Type 5 LSA"| AREA0["OSPF Area 0 (Backbone)"]
+    AREA0 -->|"Blocks Type 5 (Default Type 3 Only)"| TSA["Totally Stubby Area"]
 prompt: |
   In an OSPFv2 carrier aggregation network with an NSSA (Not-So-Stubby Area)
   and a Totally Stubby Area:

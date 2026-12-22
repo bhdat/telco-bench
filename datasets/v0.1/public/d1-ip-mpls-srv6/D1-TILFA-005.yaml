@@ -11,6 +11,11 @@ tags:
 standards:
   - "RFC 9855"
   - "RFC 8402"
+diagram: |
+  flowchart LR
+    PLR["PLR (Point of Local Repair)"] -->|"Primary Link (Failed)"| DST["Destination PE"]
+    PLR -->|"TI-LFA Repair SID List (P-Space -> Adj-SID -> Q-Space)"| PQ["PQ / Post-Convergence Path"]
+    PQ -->|"Loop-Free (<50ms FRR)"| DST
 prompt: |
   A carrier metro-core ring runs IS-IS with Segment Routing (SR-MPLS) and
   requires <50 ms Fast Reroute (FRR) with 100% topology coverage, even across

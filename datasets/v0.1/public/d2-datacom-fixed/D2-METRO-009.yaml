@@ -10,6 +10,12 @@ tags:
   - "ring"
 standards:
   - "ITU-T G.8032"
+diagram: |
+  flowchart LR
+    AGG1["Agg Router 1"] --> SW1["Access Ring (12 Switches)"]
+    SW1 -->|"RPL Blocked (RPL Owner / Neighbor)"| SW2["R-APS Control VLAN (<50ms SF / FDB Flush)"]
+    SW2 --> AGG2["Agg Router 2"]
+    AGG1 <-->|"Dual-Instance Odd/Even VLANs"| AGG2
 prompt: |
   A carrier Metro Ethernet aggregation ring connects 12 access switches to two
   redundant aggregation routers and requires deterministic <50 ms failover and

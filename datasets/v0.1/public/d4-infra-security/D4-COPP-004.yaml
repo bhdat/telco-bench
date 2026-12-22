@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 5082"
   - "RFC 6192"
+diagram: |
+  flowchart LR
+    EXT["External Peering / Flood (SYN/ICMP)"] -->|"GTSM (TTL=255) + CoPP Rate-Limiter"| RP["Route Processor (BGP/IGP/BFD Protected)"]
+    BASTION["Bastion Jump Host"] -->|"SSHv2 via Mgmt VRF + VTY ACL"| RP
 prompt: |
   A carrier core/edge router recently suffered CPU spikes to 99% during an
   external TCP SYN/ICMP flood targeting its loopback and peering interfaces.

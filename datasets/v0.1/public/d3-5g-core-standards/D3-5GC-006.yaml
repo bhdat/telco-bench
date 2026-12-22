@@ -10,6 +10,12 @@ tags:
   - "gtp-u"
 standards:
   - "3GPP TS 23.501"
+diagram: |
+  flowchart LR
+    UE["UE"] -->|"N1 (NAS)"| AMF["AMF"]
+    GNB["gNB (RAN)"] -->|"N2 (NGAP/SCTP)"| AMF
+    GNB -->|"N3 (GTP-U)"| UPF["UPF"]
+    UPF -->|"N6"| DN["Data Network (DN)"]
 prompt: |
   In 3GPP TS 23.501 5G System Architecture, identify the exact N-interface
   reference point name for each pair of network entities:

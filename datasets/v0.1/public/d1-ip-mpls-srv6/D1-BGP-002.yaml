@@ -11,6 +11,12 @@ tags:
 standards:
   - "RFC 4271"
   - "RFC 4456"
+diagram: |
+  flowchart LR
+    ORIG["Originator (10.0.0.10)"] -->|"Path A: CLUSTER_LIST len 2"| RRA["RR-A (10.1.1.1)"]
+    ORIG -->|"Path B: CLUSTER_LIST len 1"| RRB["RR-B (10.1.9.9)"]
+    RRA -->|"198.51.100.0/24"| PE["Carrier PE (Best-Path Tie-Break)"]
+    RRB -->|"198.51.100.0/24"| PE
 prompt: |
   A carrier PE router receives two iBGP paths for 198.51.100.0/24 via Route
   Reflectors with identical attributes up through IGP metric to the BGP

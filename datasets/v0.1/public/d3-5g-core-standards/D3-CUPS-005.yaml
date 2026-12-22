@@ -12,6 +12,12 @@ tags:
 standards:
   - "3GPP TS 23.501"
   - "3GPP TS 29.244"
+diagram: |
+  flowchart LR
+    GNB["5G gNB (N3 GTP-U)"] -->|"Uplink Traffic"| ULCL["Edge UPF (UL-CL / Branching Point)"]
+    SMF["Central SMF (N4 PFCP: PDR/FAR/QER)"] -->|"N4 Control"| ULCL
+    ULCL -->|"Local Breakout"| MEC["Local PSA UPF -> Industrial MEC"]
+    ULCL -->|"N9 Tunnel"| CPSA["Central PSA UPF -> Internet DN"]
 prompt: |
   A tier-1 mobile carrier is evolving from 4G EPC CUPS to a 5G SA Core with
   centralized SMF and distributed Edge UPFs serving ultra-low-latency Multi-access

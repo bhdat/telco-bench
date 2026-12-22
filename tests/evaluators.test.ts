@@ -77,6 +77,7 @@ describe("Evaluators", () => {
       canary: DEFAULT_CANARY,
       tags: ["netconf"],
       standards: ["RFC 6241"],
+      diagram: "flowchart LR\n  R1[\"Router 1\"] -->|\"IS-IS IIH\"| R2[\"Router 2\"]",
       prompt: "Analyze IS-IS MTU mismatch outage and provide NETCONF remediation.",
       reference_answer: "Restore jumbo MTU using NETCONF confirmed-commit.",
       rubric: [

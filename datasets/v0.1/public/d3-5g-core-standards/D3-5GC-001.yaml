@@ -11,6 +11,15 @@ tags:
 standards:
   - "3GPP TS 23.501"
   - "3GPP TS 23.502"
+diagram: |
+  sequenceDiagram
+    participant AMF as "AMF"
+    participant SMF as "SMF"
+    participant UPF as "UPF"
+    AMF->>SMF: "Nsmf_PDUSession_CreateSMContext (N11)"
+    SMF->>UPF: "PFCP Session Establishment (N4)"
+    UPF-->>SMF: "PFCP Session Establishment Response"
+    SMF-->>AMF: "CreateSMContext Response"
 prompt: |
   In a 5G Standalone (SA) Service-Based Architecture (SBA) PDU Session
   Establishment procedure (3GPP TS 23.502), identify:

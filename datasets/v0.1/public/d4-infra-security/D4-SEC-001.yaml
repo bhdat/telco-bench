@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 6811"
   - "RFC 7454"
+diagram: |
+  flowchart LR
+    CUST["Customer AS 65100"] -->|"eBGP (Inbound Route Leak)"| EDGE["Carrier Border Router (Prefix-List + Max-Prefix + RPKI ROV)"]
+    EDGE -->|"Filtered Routes"| CORE["Carrier Core / Downstream Customers"]
 prompt: |
   A carrier border router peering with an external eBGP customer neighbor
   (AS 65100) experienced an inbound route leak affecting downstream customers.

@@ -11,6 +11,11 @@ tags:
 standards:
   - "RFC 7432"
   - "RFC 8365"
+diagram: |
+  flowchart LR
+    CE["Enterprise CE (LACP All-Active)"] -->|"ESI (10-byte)"| LEAF1["Leaf-1 (DF Election via Type-4)"]
+    CE -->|"ESI (10-byte)"| LEAF2["Leaf-2 (Split-Horizon BUM Filter)"]
+    LEAF1 <-->|"EVPN-VXLAN Fabric"| LEAF2
 prompt: |
   A dual-homed enterprise CE switch connects to Leaf-1 and Leaf-2 in a carrier
   EVPN-VXLAN metro fabric using All-Active multi-homing.

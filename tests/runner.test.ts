@@ -15,6 +15,7 @@ describe("runBenchmark", () => {
         canary: DEFAULT_CANARY,
         tags: ["srv6"],
         standards: ["RFC 8986"],
+        diagram: "flowchart LR\n  PE1[\"Ingress PE\"] -->|\"SRv6\"| PE2[\"Egress PE (End.DT4)\"]",
         prompt: "Calculate SRv6 uSID End.DT4 SID for locator 2001:db8:101::/48.",
         reference_answer: "2001:db8:101:4004::",
         expected: { contains_all: ["2001:db8:101:4004::"] },
@@ -27,6 +28,7 @@ describe("runBenchmark", () => {
         canary: DEFAULT_CANARY,
         tags: ["bgp"],
         standards: ["RFC 6811"],
+        diagram: "flowchart LR\n  CUST[\"AS 65100\"] -->|\"eBGP\"| EDGE[\"Border Router\"]",
         prompt: "Provide eBGP route-leak safeguards for AS 65100.",
         reference_answer: "Use RPKI ROV and max-prefix.",
         assertions: {

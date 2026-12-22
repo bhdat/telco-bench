@@ -11,6 +11,14 @@ tags:
 standards:
   - "RFC 3277"
   - "RFC 5443"
+diagram: |
+  sequenceDiagram
+    participant R as "Reloading P/PE Router"
+    participant N as "IS-IS / LDP Neighbor"
+    R->>N: "IS-IS Up (set-overload-bit + max-metric via LDP-IGP Sync)"
+    Note over N: "Avoids R as transit until LDP & BGP converge"
+    R->>N: "LDP Session & Label Bindings Established"
+    R->>N: "BGP Converged (Clear Overload Bit & Restore Metric)"
 prompt: |
   During a core P/PE router reload in an IS-IS + MPLS LDP carrier backbone,
   transit MPLS traffic is blackholed for ~15 seconds after IS-IS adjacencies

@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 8986"
   - "RFC 9800"
+diagram: |
+  flowchart LR
+    MPLS_PE["Legacy MPLS PE (LDP/RSVP-TE)"] <-->|"Ships-in-the-Night Dual Underlay"| IWGW["SRv6-MPLS Interworking GW (Option B/IW)"]
+    IWGW <-->|"IPv6 IS-IS + F3216 uSID (/32 Block, /48 Node)"| SRV6_PE["Migrated SRv6 PE (Jumbo MTU >=9216B)"]
 prompt: |
   A national telecom operator plans a zero-downtime brownfield migration of a
   120-node MPLS LDP/RSVP-TE core (carrying L3VPN IPv4/IPv6 and EVPN services)

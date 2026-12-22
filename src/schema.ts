@@ -114,6 +114,16 @@ export const TaskSchema = z
       ),
     tags: z.array(z.string().min(1)).min(1),
     standards: z.array(z.string()).default([]),
+    diagram: z
+      .string()
+      .min(20)
+      .refine(
+        (val) =>
+          /^(flowchart|graph|sequenceDiagram|stateDiagram(-v2)?)\b/.test(
+            val.trim()
+          ),
+        "diagram must be a valid Mermaid diagram (starting with flowchart, graph, sequenceDiagram, or stateDiagram)"
+      ),
     prompt: z.string().min(20),
     reference_answer: z.string().min(10),
     expected: ExpectedSchema.optional(),

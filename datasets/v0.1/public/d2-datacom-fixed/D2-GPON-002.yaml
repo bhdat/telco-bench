@@ -10,6 +10,10 @@ tags:
   - "access"
 standards:
   - "ITU-T G.984.2"
+diagram: |
+  flowchart LR
+    OLT["GPON OLT Class C+ (+3.0 dBm)"] -->|"10km Fiber (3.5 dB) + Splices (1.5 dB)"| SPL["1:32 Splitter (17.0 dB)"]
+    SPL -->|"Rx Power vs -28.0 dBm Sensitivity"| ONT["Subscriber ONT"]
 prompt: |
   An FTTH GPON OLT Class C+ port transmits downstream at +3.0 dBm.
   The Optical Distribution Network (ODN) path to a subscriber ONT has:

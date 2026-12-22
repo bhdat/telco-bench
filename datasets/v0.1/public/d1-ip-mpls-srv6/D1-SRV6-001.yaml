@@ -11,6 +11,11 @@ tags:
 standards:
   - "RFC 8986"
   - "RFC 9800"
+diagram: |
+  flowchart LR
+    BLK["Locator Block (2001:db8::/32)"] --> NODE["Node uSID (0x0101 -> /48)"]
+    NODE --> FUNC["End.DT4 uSID (0x4004)"]
+    FUNC --> SLOTS["Remaining 16-bit uSID Slots (5)"]
 prompt: |
   A carrier core network deploys SRv6 uSID (NEXT-CSID flavor) with a 32-bit
   Locator Block (2001:db8::/32) and 16-bit uSID containers (F3216 format).

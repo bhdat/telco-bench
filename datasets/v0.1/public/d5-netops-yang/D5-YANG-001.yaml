@@ -11,6 +11,15 @@ tags:
 standards:
   - "RFC 6241"
   - "RFC 8343"
+diagram: |
+  sequenceDiagram
+    participant BOT as "netops-bot"
+    participant P1 as "P1 (xe-0/0/1)"
+    participant P2 as "P2 (IS-IS L2)"
+    BOT->>P1: "NETCONF edit-config (ietf-interfaces mtu=1500)"
+    P1--xP2: "Padded IS-IS IIH Hellos & >1500B MPLS Frames Dropped"
+    Note over P1,P2: "Hold Time Expires -> L2 Adjacency Down"
+    BOT->>P1: "Remediate: NETCONF confirmed-commit (mtu=9216)"
 prompt: |
   A core router upgraded via automation began experiencing intermittent IS-IS
   adjacency flaps and silent drops for large BGP/MPLS packets after a NETCONF

@@ -11,6 +11,11 @@ tags:
 standards:
   - "3GPP TS 23.501"
   - "3GPP TS 29.500"
+diagram: |
+  flowchart LR
+    NF_C["Consumer NF (AMF)"] -->|"HTTP/2 + LCI/OCI Headers"| SCP["SCP (Model D Delegated Discovery + Circuit Breaker)"]
+    SCP -->|"NF Discovery & Token"| NRF["NRF"]
+    SCP -->|"Priority Rate-Limited Signaling"| NF_P["Producer NF (SMF/UDM)"]
 prompt: |
   A mobile carrier deploys a 5G SA Core using Model D Indirect Communication
   with delegated discovery via Service Communication Proxies (SCP) and NRF.

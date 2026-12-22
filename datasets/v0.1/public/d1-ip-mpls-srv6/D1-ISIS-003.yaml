@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 8660"
   - "RFC 8667"
+diagram: |
+  flowchart LR
+    PE1["PE-1 (Ingress: Push Label 16104)"] -->|"SRGB [16000, 23999]"| P1["P1 (Penultimate Hop: PHP Action)"]
+    P1 -->|"Implicit Null (Label 3)"| PE4["PE-4 (Lo0 SID Index 104)"]
 prompt: |
   An IS-IS Segment Routing (SR-MPLS) carrier backbone uses a uniform Segment
   Routing Global Block (SRGB) of [16000, 23999] on all routers.

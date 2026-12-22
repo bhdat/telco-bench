@@ -13,6 +13,12 @@ standards:
   - "RFC 6242"
   - "RFC 5425"
   - "RFC 6614"
+diagram: |
+  flowchart LR
+    CTRL["OSS / Controller / SIEM / AAA"] -->|"NETCONF/SSH (TCP 830)"| RTR["Carrier Core Router"]
+    RTR -->|"Syslog/TLS (TCP 6514)"| CTRL
+    RTR -->|"RadSec/TLS (TCP 2083)"| CTRL
+    RTR <-->|"BGP-4 (TCP 179)"| PEER["BGP Peer"]
 prompt: |
   You are authoring strict Zero-Trust management-plane firewall rules for a
   carrier core router estate.

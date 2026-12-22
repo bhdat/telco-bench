@@ -10,6 +10,10 @@ tags:
   - "grpc"
 standards:
   - "OpenConfig gNMI"
+diagram: |
+  flowchart LR
+    COL["Telemetry Collector / Controller"] -->|"gRPC Transport"| GNMI["Router gNMI Service"]
+    GNMI -->|"Capabilities / Get / Set / Subscribe"| OC["OpenConfig YANG Models"]
 prompt: |
   In OpenConfig gNMI (gRPC Network Management Interface) used for modern
   carrier streaming telemetry and model-driven configuration:

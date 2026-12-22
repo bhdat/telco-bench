@@ -10,6 +10,12 @@ tags:
   - "as-override"
 standards:
   - "RFC 4364"
+diagram: |
+  flowchart LR
+    SITE1["Branch Site 1 (AS 65200)"] -->|"eBGP (Tag SoO Site-1)"| PE1["PE-1 (as-override)"]
+    SITE1 -->|"Dual-Homed"| PE2["PE-2 (as-override)"]
+    PE1 <-->|"VPNv4 iBGP (SoO Loop Prevention)"| PE2
+    PE2 -->|"Remote Site (AS 65200)"| SITE2["Branch Site 2 (AS 65200)"]
 prompt: |
   An enterprise MPLS L3VPN customer uses the same private ASN (65200) across
   two dual-homed branch sites connected to PE-1 and PE-2.

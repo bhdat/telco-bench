@@ -5,13 +5,24 @@
 - **Trạng thái**: `Reviewed`
 - **Người tạo**: Neon Medium
 - **Ngày tạo**: 2026-12-22
-- **Rà soát lần cuối**: 2026-12-22 (Neon Medium — `pnpm typecheck`, `pnpm build`, `pnpm test` 13/13, `pnpm validate` 5/5 pass)
+- **Rà soát lần cuối**: 2026-12-22 (Neon Medium — đã rà soát sơ đồ mô hình đo tổng thể, luật bắt buộc `diagram` Mermaid và đủ 50/50 bài toán pass `typecheck`, `build`, `test` 13/13, `validate` 50/50)
 
 ---
 
 ## 1. Phạm vi & Mục tiêu
 
 Tài liệu này cụ thể hóa [013-benchmark-taxonomy-and-scoring.md](./013-benchmark-taxonomy-and-scoring.md) và [014-architecture-and-mvp-roadmap.md](./014-architecture-and-mvp-roadmap.md) thành hợp đồng kỹ thuật chi tiết để triển khai core engine (`v0.1.0`) không có điểm mơ hồ.
+
+### Sơ đồ Mô hình Đo Tổng thể (Evaluation Pipeline)
+
+```mermaid
+flowchart LR
+    DS["Dataset YAML (50 tasks, 5 domains)<br/>+ Canary + Mandatory Diagram + SHA-256"] --> VAL["Validator<br/>(Zod Schema & Unique ID)"]
+    VAL --> RUN["Runner<br/>(temp=0, System Prompt, Pass^k)"]
+    RUN --> PROV["LLM Providers<br/>(OpenAI/Ollama, Anthropic, Gemini)"]
+    PROV --> EV["Hybrid Evaluators<br/>(Deterministic / Config-Check / Rubric)"]
+    EV --> AGG["Aggregator & Reporters<br/>(Terminal, JSON + SHA-256, Markdown)"]
+```
 
 ---
 
@@ -63,6 +74,7 @@ Mọi file YAML bài toán phải có trường `canary` bắt đầu bằng `te
 | `canary` | `string` (`.startsWith("telco-bench-canary")`) | Chống contamination |
 | `tags` | `string[]` (`.min(1)`) | Thẻ chủ đề kỹ thuật |
 | `standards` | `string[]` (mặc định `[]`) | Chuẩn RFC / 3GPP tham chiếu |
+| `diagram` | `string` (`.min(20)`, bắt đầu bằng `flowchart` / `graph` / `sequenceDiagram` / `stateDiagram`) | **Bắt buộc**: sơ đồ mô hình đo / topo mạng dạng Mermaid cho từng bài test |
 | `prompt` | `string` (`.min(20)`) | Đề bài gửi tới LLM |
 | `reference_answer` | `string` (`.min(10)`) | Đáp án chuẩn tham chiếu |
 | `expected` | Bắt buộc khi `scoring === "deterministic"` | `{ exact?, regex?, contains_all?, json_required_keys?, case_sensitive? }` (ít nhất 1 điều kiện) |

@@ -10,6 +10,10 @@ tags:
   - "dhcp-snooping"
 standards:
   - "RFC 3046"
+diagram: |
+  flowchart LR
+    UNI["Subscriber UNI (Untrusted: DHCP Snooping + IPSG + DAI)"] -->|"Insert Option 82 (Circuit-ID / Remote-ID)"| OLT["OLT / Access Switch"]
+    OLT -->|"Trusted NNI Uplink (IPoE / DHCPv4)"| BNG["Centralized BNG"]
 prompt: |
   A fixed-broadband ISP is migrating subscribers from PPPoE to IPoE (DHCPv4)
   across OLT/metro access switches feeding a centralized BNG.

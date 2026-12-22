@@ -24,6 +24,7 @@ describe("TaskSchema & dataset loader", () => {
       scoring: "deterministic",
       canary: DEFAULT_CANARY,
       tags: ["bgp"],
+      diagram: "flowchart LR\n  A[\"AS 65001\"] -->|\"eBGP\"| B[\"AS 65002\"]",
       prompt: "Explain the exact AS path prepending behavior for RFC 4271.",
       reference_answer: "RFC 4271 section 9.1.2.2",
       expected: { contains_all: ["RFC 4271"] },
@@ -37,6 +38,7 @@ describe("TaskSchema & dataset loader", () => {
       scoring: "config-check",
       canary: `${CANARY_PREFIX}:custom`,
       tags: ["rpki"],
+      diagram: "flowchart LR\n  CUST[\"AS 65100\"] -->|\"eBGP\"| EDGE[\"Border Router\"]",
       prompt: "Configure RPKI ROV on an eBGP border router peering with AS 65100.",
       reference_answer: "Enable RPKI ROV and maximum-prefix.",
       assertions: {
@@ -53,6 +55,7 @@ describe("TaskSchema & dataset loader", () => {
       scoring: "rubric",
       canary: DEFAULT_CANARY,
       tags: ["netconf"],
+      diagram: "flowchart LR\n  R1[\"Router 1\"] -->|\"IS-IS IIH\"| R2[\"Router 2\"]",
       prompt: "Perform root cause analysis on the IS-IS MTU mismatch outage.",
       reference_answer: "IS-IS IIH hellos are padded to interface MTU.",
       rubric: [{ id: "c1", criterion: "Mentions IIH padding", weight: 1 }],
@@ -68,6 +71,7 @@ describe("TaskSchema & dataset loader", () => {
       scoring: "deterministic",
       canary: "wrong-prefix",
       tags: ["bgp"],
+      diagram: "flowchart LR\n  A[\"Router A\"] -->|\"BGP\"| B[\"Router B\"]",
       prompt: "A sufficiently long prompt for testing schema validation.",
       reference_answer: "A valid reference answer.",
       expected: { exact: "42" },
@@ -81,6 +85,7 @@ describe("TaskSchema & dataset loader", () => {
       scoring: "deterministic",
       canary: DEFAULT_CANARY,
       tags: ["bgp"],
+      diagram: "flowchart LR\n  A[\"Router A\"] -->|\"BGP\"| B[\"Router B\"]",
       prompt: "A sufficiently long prompt for testing schema validation.",
       reference_answer: "A valid reference answer.",
       expected: { exact: "42" },
@@ -94,10 +99,38 @@ describe("TaskSchema & dataset loader", () => {
       scoring: "deterministic",
       canary: DEFAULT_CANARY,
       tags: ["bgp"],
+      diagram: "flowchart LR\n  A[\"Router A\"] -->|\"BGP\"| B[\"Router B\"]",
       prompt: "A sufficiently long prompt for testing schema validation.",
       reference_answer: "A valid reference answer.",
     });
     expect(missingExpected.success).toBe(false);
+
+    const missingDiagram = TaskSchema.safeParse({
+      id: "D1-BGP-003",
+      domain: "ip-mpls-srv6",
+      difficulty: "associate",
+      scoring: "deterministic",
+      canary: DEFAULT_CANARY,
+      tags: ["bgp"],
+      prompt: "A sufficiently long prompt for testing schema validation.",
+      reference_answer: "A valid reference answer.",
+      expected: { exact: "42" },
+    });
+    expect(missingDiagram.success).toBe(false);
+
+    const nonMermaidDiagram = TaskSchema.safeParse({
+      id: "D1-BGP-004",
+      domain: "ip-mpls-srv6",
+      difficulty: "associate",
+      scoring: "deterministic",
+      canary: DEFAULT_CANARY,
+      tags: ["bgp"],
+      diagram: "ASCII diagram: A -> B -> C (not Mermaid syntax)",
+      prompt: "A sufficiently long prompt for testing schema validation.",
+      reference_answer: "A valid reference answer.",
+      expected: { exact: "42" },
+    });
+    expect(nonMermaidDiagram.success).toBe(false);
   });
 
   it("computes deterministic canonical SHA-256 regardless of input order", () => {
@@ -133,6 +166,9 @@ difficulty: "associate"
 scoring: "deterministic"
 canary: "${DEFAULT_CANARY}"
 tags: ["bgp"]
+diagram: |
+  flowchart LR
+    R1["BGP Speaker 1"] -->|"TCP 179"| R2["BGP Speaker 2"]
 prompt: "Determine the BGP port number defined in RFC 4271."
 reference_answer: "TCP port 179."
 expected:

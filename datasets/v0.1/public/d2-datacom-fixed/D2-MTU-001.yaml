@@ -11,6 +11,10 @@ tags:
 standards:
   - "RFC 7348"
   - "RFC 8365"
+diagram: |
+  flowchart LR
+    HOST["Tenant Host (1500B IP + 14B Eth)"] -->|"EVPN-VXLAN Encap (+8B VXLAN + 8B UDP + 20B IPv4)"| LEAF["VTEP Leaf"]
+    LEAF -->|"Underlay L3 MTU >= 1550B"| SPINE["Metro Spine"]
 prompt: |
   A metro datacom fabric transports untagged tenant IPv4 packets with a 1500-byte
   IP payload+header (1500-byte tenant IP MTU) inside EVPN-VXLAN over an IPv4

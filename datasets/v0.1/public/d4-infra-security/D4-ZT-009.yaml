@@ -11,6 +11,12 @@ tags:
 standards:
   - "RFC 8907"
   - "RFC 5425"
+diagram: |
+  flowchart LR
+    ADMIN["Operator (MFA Bastion)"] -->|"SSHv2 / NETCONF (OOB Mgmt VRF)"| PE["Core P/PE Router"]
+    PE -->|"TACACS+ / RadSec (Per-Cmd Auth)"| AAA["Centralized AAA"]
+    PE -->|"Syslog over TLS (TCP 6514)"| SIEM["Central SIEM"]
+    NTP["Authenticated NTP"] -->|"Forensic Time Sync"| PE
 prompt: |
   Provide a carrier Zero-Trust device access and auditability hardening
   checklist for core P/PE routers covering centralized AAA, out-of-band

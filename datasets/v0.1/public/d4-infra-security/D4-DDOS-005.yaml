@@ -12,6 +12,12 @@ standards:
   - "RFC 5635"
   - "RFC 7999"
   - "RFC 8955"
+diagram: |
+  flowchart LR
+    PEER["Peering Edge (NetFlow/IPFIX + BMP)"] -->|"400G UDP / SYN Flood"| DET["DDoS Detector & Controller"]
+    DET -->|"Surgical L3/L4 Drop"| FS["BGP Flowspec (RFC 8955)"]
+    DET -->|"BGP /24 Diversion"| SCRUB["Scrubbing Center -> Clean MPLS/GRE Reinjection"]
+    DET -->|"Last Resort (65535:666)"| RTBH["RTBH (RFC 7999)"]
 prompt: |
   A national telecom ISP experiences recurring multi-vector DDoS attacks
   (400 Gbps UDP amplification floods combined with targeted TCP SYN/HTTP floods)

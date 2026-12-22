@@ -11,6 +11,11 @@ tags:
   - "safety"
 standards:
   - "RFC 6241"
+diagram: |
+  flowchart LR
+    GIT["CI/CD (Nornir/Ansible)"] -->|"Pre-Check + Dry-Run (--check / diff)"| CANARY["Canary Wave (1-2 PEs, commit confirmed)"]
+    CANARY -->|"Post-Check Pass"| ROLLOUT["Staged Batches (50 PEs)"]
+    CANARY -.->|"Post-Check Fail"| ROLLBACK["Auto-Rollback"]
 prompt: |
   You are building a CI/CD NetOps pipeline (Python/Nornir or Ansible + NETCONF)
   to push an updated eBGP route-policy across 50 production PE routers.

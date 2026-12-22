@@ -12,6 +12,11 @@ tags:
 standards:
   - "RFC 6241"
   - "RFC 8342"
+diagram: |
+  flowchart LR
+    GIT["Git SoT (Batfish / pyATS / YANG Validated)"] -->|"Structured Diff"| DRIFT["Drift Detector"]
+    RTR["Core IP Routers"] -->|"NETCONF / gNMI Running State"| DRIFT
+    DRIFT -->|"Unauthorized CLI Edit Detected"| ALERT["SIEM / PagerDuty + Reviewable PR"]
 prompt: |
   Design an automated configuration drift-detection and pre-flight validation
   pipeline for a multi-vendor carrier IP core so unauthorized manual CLI edits

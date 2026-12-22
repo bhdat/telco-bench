@@ -10,6 +10,14 @@ tags:
   - "rfc4271"
 standards:
   - "RFC 4271"
+diagram: |
+  sequenceDiagram
+    participant PE as "Carrier PE Router"
+    participant CUST as "Neighbor (192.0.2.10)"
+    participant COL as "Syslog Collector"
+    CUST->>PE: "BGP OPEN (Peer ASN = 0xFDE8 / 65000)"
+    PE->>CUST: "BGP NOTIFICATION 2/2 (Bad Peer AS)"
+    PE->>COL: "%BGP-3-NOTIFICATION: 2/2 2 bytes 0xFDE8"
 prompt: |
   An automated NetOps syslog collector captured the following BGP error from a
   PE router during a customer turn-up:

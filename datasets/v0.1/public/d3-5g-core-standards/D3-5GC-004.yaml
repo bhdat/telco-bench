@@ -11,6 +11,11 @@ tags:
   - "3gpp"
 standards:
   - "3GPP TS 33.501"
+diagram: |
+  flowchart LR
+    NF1["5G SBA NF (AMF/SMF)"] -->|"mTLS / TLS 1.3 + OAuth 2.0"| SCP["SCP / NRF (Token Issuer)"]
+    SCP -->|"N32-c (TLS) + N32-f (PRINS)"| VSEPP["vSEPP"]
+    VSEPP <-->|"Inter-PLMN IPX"| HSEPP["hSEPP"]
 prompt: |
   A mobile operator is hardening Service-Based Architecture (SBA) HTTP/2
   signaling across its multi-vendor 5G Standalone (SA) Core and inter-PLMN

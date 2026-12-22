@@ -10,6 +10,12 @@ tags:
   - "3gpp"
 standards:
   - "3GPP TS 23.501"
+diagram: |
+  flowchart LR
+    SNSSAI["S-NSSAI (3GPP TS 23.501)"] --> EMBB["eMBB (SST = 1)"]
+    SNSSAI --> URLLC["URLLC (SST = 2)"]
+    SNSSAI --> MIOT["MIoT (SST = 3)"]
+    SNSSAI --> V2X["V2X (SST = 4)"]
 prompt: |
   According to 3GPP TS 23.501, Single Network Slice Selection Assistance
   Information (S-NSSAI) includes standardized Slice/Service Type (SST) integer

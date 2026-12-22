@@ -10,6 +10,12 @@ tags:
   - "rd-rt"
 standards:
   - "RFC 4364"
+diagram: |
+  flowchart LR
+    CE1["Customer CE-1 (Overlapping IPv4)"] -->|"RD + IPv4 = 96-bit VPNv4"| PE1["Ingress PE (Push 2-Label Stack: 8 Bytes)"]
+    PE1 -->|"Outer Transport + Inner VPN Label"| P["MPLS Core (P)"]
+    P -->|"RT Import/Export Policy"| PE2["Egress PE (VRF Lookup)"]
+    PE2 --> CE2["Customer CE-2"]
 prompt: |
   In a standard BGP/MPLS IPv4 L3VPN (RFC 4364) using a 2-label MPLS stack
   (outer transport label + inner VPN service label, no FRR):

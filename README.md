@@ -28,6 +28,33 @@ Most AI benchmarks evaluate general software engineering or academic multiple-ch
 
 ---
 
+## Evaluation Architecture
+
+Every `telco-bench` run executes a reproducible, static-verification pipeline (zero connections to live network equipment), and **every benchmark task is required to include a Mermaid topology/measurement diagram** (`diagram` field in YAML):
+
+```mermaid
+flowchart LR
+    DS["Dataset YAML (50 tasks, 5 domains)<br/>+ Canary + Mandatory Diagram + SHA-256"] --> VAL["Validator<br/>(Zod Schema & Unique ID)"]
+    VAL --> RUN["Runner<br/>(temp=0, System Prompt, Pass^k)"]
+
+    RUN --> P1["OpenAI / OpenRouter<br/>Ollama / vLLM (Local)"]
+    RUN --> P2["Anthropic API<br/>(Claude)"]
+    RUN --> P3["Google Gemini API<br/>(Gemini)"]
+
+    P1 & P2 & P3 --> EV{"Hybrid Scoring"}
+
+    EV -->|"50% (25 tasks)"| E1["Deterministic<br/>(JSON / Regex / Exact)"]
+    EV -->|"24% (12 tasks)"| E2["Config-Check<br/>(Must-Have / SAFETY_FAIL)"]
+    EV -->|"26% (13 tasks)"| E3["Rubric Checklist<br/>(Binary Yes/No via Judge)"]
+
+    E1 & E2 & E3 --> AGG["Aggregator<br/>(5 Domains x 20%, Pass^k, Latency, Tokens)"]
+    AGG --> OUT1["Terminal Table"]
+    AGG --> OUT2["results/*.json<br/>(Verified Run + SHA-256)"]
+    OUT2 --> OUT3["v0.1-leaderboard.md<br/>(README & Blog)"]
+```
+
+---
+
 ## Scoring & Measurement Integrity
 
 ### Hybrid Deterministic Scoring

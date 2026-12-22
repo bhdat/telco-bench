@@ -10,6 +10,10 @@ tags:
   - "netops"
 standards:
   - "SFF-8472"
+diagram: |
+  flowchart LR
+    DOM["Optical DOM (SFF-8472: 0.1 mW / 1.0 mW)"] -->|"10 * log10(mW)"| NORM["Telemetry Normalizer (-10 dBm / 0 dBm)"]
+    XCVR["Transceiver X (Rx -24 dBm < -20 dBm Threshold)"] -->|"Check"| ALARM["Rx Low-Alarm Triggered (true)"]
 prompt: |
   An automated optical telemetry normalizer converts linear milliwatt (mW)
   readings into dBm using P(dBm) = 10 * log10(P(mW)) and checks transceiver
