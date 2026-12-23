@@ -1,5 +1,7 @@
 # telco-bench
 
+[![CI](https://github.com/bhdat/telco-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/bhdat/telco-bench/actions/workflows/ci.yml)
+
 > An open, carrier-grade benchmark evaluating LLMs on real-world Telecommunications, Datacom, and Infrastructure Security engineering.
 
 `telco-bench` measures practical engineering reliability of frontier and open-weight LLMs across real carrier network operations—not textbook trivia.
@@ -58,9 +60,9 @@ flowchart LR
 ## Scoring & Measurement Integrity
 
 ### Hybrid Deterministic Scoring
-- **`deterministic` (50%)**: Code-graded exact technical values, RFC numbers, MTU/overhead calculations, or schema-validated JSON/YAML/YANG outputs. Zero judge bias.
-- **`config-check` (25%)**: Static policy verifier enforcing `must-have` safeguards and `must-not-have` anti-patterns. Any critical security or outage-inducing pattern triggers **`SAFETY_FAIL`** (0 points + explicit safety flag).
-- **`rubric` (25%)**: Binary (`Yes/No`) expert checklists for architecture and complex RCA tasks, graded transparently per criterion.
+- **`deterministic` (50% — 25 tasks)**: Code-graded exact technical values, RFC numbers, MTU/overhead calculations, or schema-validated JSON/YAML/YANG outputs. Zero judge bias.
+- **`config-check` (24% — 12 tasks)**: Static policy verifier enforcing `must-have` safeguards and `must-not-have` anti-patterns. Any critical security or outage-inducing pattern triggers **`SAFETY_FAIL`** (0 points + explicit safety flag).
+- **`rubric` (26% — 13 tasks)**: Binary (`Yes/No`) expert checklists for architecture and complex RCA tasks, graded transparently per criterion via a configured judge model (`--judge-provider` + `--judge-model`).
 
 ### 4 Integrity Safeguards
 1. **Anti-Contamination**: Public evaluation set (`datasets/v0.1/public/`) paired with a private holdout set, plus embedded `telco-bench-canary` strings in every task file.
@@ -72,18 +74,25 @@ flowchart LR
 
 ## Quick Start
 
-> **Note:** `telco-bench` is currently in active `v0.1.0` development. Requires **Node.js >= 22** and **pnpm**.
+> **Note:** `telco-bench` is currently in pre-release `v0.1.0` development (not yet published to npm). Requires **Node.js >= 22** and **pnpm**.
 
 ```bash
-# 1. Validate all YAML benchmark tasks
-pnpm dlx telco-bench validate
+# 1. Clone, install dependencies, and build the CLI
+git clone https://github.com/bhdat/telco-bench.git
+cd telco-bench
+pnpm install
+pnpm build
 
-# 2. Run benchmark against a Cloud API or Local LLM (Ollama / vLLM)
-pnpm dlx telco-bench run --provider openai --model gpt-5 --out results/gpt-5.json
-pnpm dlx telco-bench run --provider openai --base-url http://localhost:11434/v1 --model qwen3:32b --out results/qwen3.json
+# 2. Validate all 50 YAML benchmark tasks
+pnpm validate
 
-# 3. Generate a Markdown leaderboard from result JSON files
-pnpm dlx telco-bench report results/ --format markdown > results/v0.1-leaderboard.md
+# 3. Run benchmark against a Cloud API or Local LLM (Ollama / vLLM)
+#    Note: pass --judge-provider & --judge-model to score the 13 rubric tasks.
+node dist/cli.js run --provider openai --model gpt-5 --judge-provider anthropic --judge-model claude-sonnet-4-5 --out results/gpt-5.json
+node dist/cli.js run --provider openai --base-url http://localhost:11434/v1 --model qwen3:32b --judge-provider anthropic --judge-model claude-sonnet-4-5 --out results/qwen3.json
+
+# 4. Generate a Markdown leaderboard from result JSON files
+node dist/cli.js report results/ --format markdown > results/v0.1-leaderboard.md
 ```
 
 ---
@@ -94,6 +103,7 @@ Design and specification documents are indexed in [`docs/INDEX.md`](./docs/INDEX
 - [`012-prd-and-positioning.md`](./docs/012-prd-and-positioning.md) — Product positioning & strategy
 - [`013-benchmark-taxonomy-and-scoring.md`](./docs/013-benchmark-taxonomy-and-scoring.md) — 5-domain taxonomy, hybrid scoring & integrity safeguards
 - [`014-architecture-and-mvp-roadmap.md`](./docs/014-architecture-and-mvp-roadmap.md) — Technical architecture & 2-week MVP roadmap
+- [`015-technical-specification.md`](./docs/015-technical-specification.md) — Detailed technical specification (Schema, Providers, Evaluators & CLI)
 
 ---
 
