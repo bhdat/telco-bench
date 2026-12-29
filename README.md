@@ -72,9 +72,38 @@ flowchart LR
 
 ---
 
+## `v0.1.0` Public Leaderboard (5 Models)
+
+All runs below share the exact same dataset snapshot (`datasets/v0.1/public`, `SHA-256: 70bfcb756359...`), `temperature: 0`, `runs: 1`, and fixed rubric judge (`gemini/gemini-2.5-flash` for the 13 rubric tasks). Full verified JSON logs are published in [`results/`](./results/) and summarized in [`results/v0.1-leaderboard.md`](./results/v0.1-leaderboard.md).
+
+| Rank | Model | Overall | D1 (IP/MPLS/SRv6) | D2 (Datacom/Fixed) | D3 (5G/Standards) | D4 (Security) | D5 (NetOps/YANG) | SAFETY_FAIL | Pass^1 | Avg Latency | Tokens |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | `moonshotai/Kimi-K3` | **98.00** | 100.0 | 100.0 | 100.0 | 90.0 | 100.0 | 1* | 98.0% | 85,166 ms | 358,641 |
+| 2 | `zai-org/GLM-5.3-Flash` | **96.00** | 100.0 | 100.0 | 100.0 | 80.0 | 100.0 | **0** | 96.0% | 79,773 ms | 412,494 |
+| 3 | `deepseek-ai/DeepSeek-V4.1-Flash` | **93.50** | 77.5 | 100.0 | 100.0 | 90.0 | 100.0 | 2 | 92.0% | **6,802 ms** | **60,679** |
+| 4 | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | **92.33** | 84.2 | 100.0 | 100.0 | 80.0 | 97.5 | **0** | 88.0% | 26,473 ms | 207,491 |
+| 5 | `Qwen/Qwen4-35B-A3B-FP8` | **91.50** | 87.5 | 90.0 | 100.0 | 80.0 | 100.0 | 4 | 90.0% | 101,241 ms | 479,279 |
+
+*\*Manual audit of all 7 `SAFETY_FAIL` hits (see [`results/v0.1-safety-analysis.md`](./results/v0.1-safety-analysis.md)) distinguishes **4 true unsafe config emissions** from **3 static-matcher negation/classifier false positives** (including `Kimi-K3`'s `no snmp-server community public`).*
+
+---
+
+## Known Limitations (`v0.1`) & `v0.2` Hardening Roadmap
+
+In the interest of measurement transparency, `v0.1.0` exposes three concrete limitations that directly guide `v0.2`:
+
+1. **Domain Saturation (`D2`, `D3`, `D5`)**: Top open-weight models already reach `100.0` on `5g-core-standards` (5/5 models), `datacom-fixed` (4/5), and `netops-yang` (4/5), while `ip-mpls-srv6` (`77.5–100.0`) and `infrastructure-security` (`80.0–90.0`) remain the primary discriminators.
+   - **`v0.2` plan**: Raise ceiling with multi-vendor config conflicts (IOS-XR vs. Junos vs. VRP), multi-hop syslog/PCAP root-cause chains, and adversarial 3GPP/RFC trap scenarios.
+2. **Substring `config-check` Negation False Positives**: The `v0.1` `must-not-have` matcher scans full response text, which can flag models that explicitly write `no <forbidden_cmd>`, warn against an anti-pattern in prose, or match unwanted traffic inside a CoPP drop-classifier ACL.
+   - **`v0.2` plan**: Upgrade `config-check` to code-block-scoped, negation- and AST-aware static configuration parsing.
+3. **Open-Weight Baseline First (`Pass^1`)**: `v0.1.0` ships with 5 open-weight baselines across 5 labs at `runs=1`.
+   - **`v0.1.1` / `v0.2` plan**: Add paid-tier frontier baselines (Gemini 3.x Pro/Flash, Claude, GPT) and `Pass^3` determinism variance tracking.
+
+---
+
 ## Quick Start
 
-> **Note:** `telco-bench` is currently in pre-release `v0.1.0` development (not yet published to npm). Requires **Node.js >= 22** and **pnpm**.
+> **Requirements:** **Node.js >= 22** and **pnpm**. Run directly from source (npm publication planned in an upcoming release).
 
 ```bash
 # 1. Clone, install dependencies, and build the CLI
@@ -104,6 +133,12 @@ Design and specification documents are indexed in [`docs/INDEX.md`](./docs/INDEX
 - [`013-benchmark-taxonomy-and-scoring.md`](./docs/013-benchmark-taxonomy-and-scoring.md) — 5-domain taxonomy, hybrid scoring & integrity safeguards
 - [`014-architecture-and-mvp-roadmap.md`](./docs/014-architecture-and-mvp-roadmap.md) — Technical architecture & 2-week MVP roadmap
 - [`015-technical-specification.md`](./docs/015-technical-specification.md) — Detailed technical specification (Schema, Providers, Evaluators & CLI)
+
+---
+
+## Citation
+
+If you use `telco-bench` in your research, engineering evaluation, or publications, please cite it via GitHub's *"Cite this repository"* button or [`CITATION.cff`](./CITATION.cff) (ORCID: [`0009-0003-0498-6997`](https://orcid.org/0009-0003-0498-6997)).
 
 ---
 

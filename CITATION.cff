@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use telco-bench in your research, engineering evaluation, or articles, please cite it as below."
+type: software
+title: "telco-bench: An Open Carrier-Grade Benchmark for Evaluating LLMs in Telecommunications, Datacom, and Infrastructure Security"
+version: "0.1.0"
+date-released: "2026-12-29"
+url: "https://buihuudat.com"
+repository-code: "https://github.com/bhdat/telco-bench"
+license: MIT
+authors:
+  - family-names: "Bui"
+    given-names: "Huu Dat"
+    orcid: "https://orcid.org/0009-0003-0498-6997"
+    affiliation: "HiAI Labs"
+keywords:
+  - llm-benchmark
+  - telecommunications
+  - datacom
+  - srv6
+  - 5g-core
+  - infrastructure-security
+  - netops
