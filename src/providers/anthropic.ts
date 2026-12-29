@@ -27,8 +27,8 @@ export class AnthropicProvider implements LLMProvider {
   private readonly apiKey: string;
   private readonly baseUrl: string;
   private readonly fetchFn: typeof fetch;
-  private readonly maxRetries: number;
-  private readonly retryBaseDelayMs: number;
+  private readonly maxRetries?: number;
+  private readonly retryBaseDelayMs?: number;
 
   constructor(options: ProviderOptions) {
     this.model = options.model;
@@ -44,8 +44,8 @@ export class AnthropicProvider implements LLMProvider {
     }
     this.apiKey = resolvedKey;
     this.fetchFn = options.fetchFn ?? fetch;
-    this.maxRetries = options.maxRetries ?? 3;
-    this.retryBaseDelayMs = options.retryBaseDelayMs ?? 500;
+    this.maxRetries = options.maxRetries;
+    this.retryBaseDelayMs = options.retryBaseDelayMs;
   }
 
   async generate(input: GenerateInput): Promise<GenerateOutput> {

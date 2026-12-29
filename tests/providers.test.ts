@@ -2,6 +2,12 @@ import { describe, expect, it, vi } from "vitest";
 import { AnthropicProvider } from "../src/providers/anthropic.js";
 import { GeminiProvider } from "../src/providers/gemini.js";
 import { OpenAIProvider } from "../src/providers/openai.js";
+import {
+  DEFAULT_MAX_RETRIES,
+  isRetryableError,
+  parseRetryDelayMs,
+  withRetry,
+} from "../src/providers/retry.js";
 import { ProviderHttpError } from "../src/providers/types.js";
 
 describe("LLM Providers", () => {
@@ -130,5 +136,99 @@ describe("LLM Providers", () => {
       badProvider.generate({ systemPrompt: "s", prompt: "p", temperature: 0 })
     ).rejects.toThrow(ProviderHttpError);
     expect(badFetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("retry handling", () => {
+  it("parseRetryDelayMs extracts JSON and text retry delays with 1s buffer and caps at 65s", () => {
+    const jsonErr = new ProviderHttpError(
+      "Gemini",
+      429,
+      JSON.stringify({
+        error: {
+          code: 429,
+          details: [{ "@type": "type.googleapis.com/google.rpc.RetryInfo", retryDelay: "34s" }],
+        },
+      })
+    );
+    expect(parseRetryDelayMs(jsonErr)).toBe(35_000);
+
+    const fractionalErr = new ProviderHttpError(
+      "Gemini",
+      429,
+      "Quota exceeded. Please retry in 10.7s."
+    );
+    expect(parseRetryDelayMs(fractionalErr)).toBe(11_700);
+
+    const cappedErr = new ProviderHttpError(
+      "Gemini",
+      429,
+      '{"retryDelay": "90s"}'
+    );
+    expect(parseRetryDelayMs(cappedErr)).toBe(65_000);
+
+    const dailyErr = new ProviderHttpError(
+      "Gemini",
+      429,
+      '{"retryDelay": "79487s"}'
+    );
+    expect(parseRetryDelayMs(dailyErr)).toBeNull();
+
+    expect(parseRetryDelayMs(new Error('"retryDelay": "10s"'))).toBeNull();
+  });
+
+  it("retries 429 with parsed retryDelay and succeeds", async () => {
+    vi.useFakeTimers();
+    try {
+      const fn = vi
+        .fn<() => Promise<string>>()
+        .mockRejectedValueOnce(
+          new ProviderHttpError(
+            "Gemini",
+            429,
+            '{"error":{"message":"Please retry in 0.01s","details":[{"retryDelay":"0.01s"}]}}'
+          )
+        )
+        .mockResolvedValueOnce("ok");
+
+      const promise = withRetry(fn, { baseDelayMs: 1 });
+      await vi.runAllTimersAsync();
+      await expect(promise).resolves.toBe("ok");
+      expect(fn).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("fails fast on 429 daily quota exhaustion (PerDay or delay > 120s)", async () => {
+    const perDayErr = new ProviderHttpError(
+      "Gemini",
+      429,
+      '{"error":{"message":"Quota exceeded for quota metric: GenerateRequestsPerDayPerProjectPerModel-FreeTier"}}'
+    );
+    expect(isRetryableError(perDayErr)).toBe(false);
+
+    const longDelayErr = new ProviderHttpError(
+      "Gemini",
+      429,
+      '{"error":{"details":[{"retryDelay":"79487s"}]}}'
+    );
+    expect(isRetryableError(longDelayErr)).toBe(false);
+
+    const fnPerDay = vi.fn().mockRejectedValue(perDayErr);
+    await expect(withRetry(fnPerDay, { baseDelayMs: 1 })).rejects.toThrow(
+      perDayErr
+    );
+    expect(fnPerDay).toHaveBeenCalledTimes(1);
+
+    const fnLongDelay = vi.fn().mockRejectedValue(longDelayErr);
+    await expect(withRetry(fnLongDelay, { baseDelayMs: 1 })).rejects.toThrow(
+      longDelayErr
+    );
+    expect(fnLongDelay).toHaveBeenCalledTimes(1);
+  });
+
+  it("defaults maxRetries to 5", () => {
+    expect(DEFAULT_MAX_RETRIES).toBe(5);
   });
 });
