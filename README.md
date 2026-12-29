@@ -1,6 +1,7 @@
 # telco-bench
 
 [![CI](https://github.com/bhdat/telco-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/bhdat/telco-bench/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25736686.svg)](https://doi.org/10.5281/zenodo.25736686)
 
 > An open, carrier-grade benchmark evaluating LLMs on real-world Telecommunications, Datacom, and Infrastructure Security engineering.
 
@@ -138,7 +139,7 @@ Design and specification documents are indexed in [`docs/INDEX.md`](./docs/INDEX
 
 ## Citation
 
-If you use `telco-bench` in your research, engineering evaluation, or publications, please cite it via GitHub's *"Cite this repository"* button or [`CITATION.cff`](./CITATION.cff) (ORCID: [`0009-0003-0498-6997`](https://orcid.org/0009-0003-0498-6997)).
+If you use `telco-bench` in your research, engineering evaluation, or publications, please cite it via GitHub's *"Cite this repository"* button, [`CITATION.cff`](./CITATION.cff), or Zenodo DOI [`10.5281/zenodo.25736686`](https://doi.org/10.5281/zenodo.25736686) (Author ORCID: [`0009-0003-0498-6997`](https://orcid.org/0009-0003-0498-6997)).
 
 ---
 
